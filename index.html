@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stars on the ceiling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">
+    <svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><polygon points="50,11 61.8,36.8 89.9,40 69,59.2 74.7,87 50,73 25.3,87 31,59.2 10.1,40 38.2,36.8" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></svg>
+    Stars on the ceiling
+  </h1>
+  <button id="addBtn" class="btn primary" type="button">Add pictures</button>
+</header>
+
+<main class="room">
+  <section class="frame" aria-label="Vision board">
+    <div id="board" class="board">
+      <div id="hint" class="hint">
+        <p class="hint-title">Nothing pinned yet</p>
+        <p>Drag pictures onto the cork, paste one with ⌘V, or use Add pictures</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="addDialog" class="sheet" aria-labelledby="addTitle">
+  <h2 id="addTitle">Add pictures</h2>
+  <label class="btn" for="fileInput">Choose from this computer</label>
+  <input id="fileInput" class="sr" type="file" accept="image/*" multiple>
+  <form id="linkForm" class="link-row">
+    <label for="linkInput">Or paste a link</label>
+    <div class="link-field">
+      <input id="linkInput" type="url" inputmode="url" placeholder="https://" autocomplete="off" required>
+      <button class="btn primary" type="submit">Add</button>
+    </div>
+    <p id="linkHelp" class="help">Use the address of an image. Right-click a picture and choose Copy image address.</p>
+  </form>
+  <div id="picker" class="picker" hidden></div>
+  <form method="dialog" class="sheet-foot"><button class="btn" type="submit">Done</button></form>
+</dialog>
+
+<p id="status" class="status" role="status" hidden></p>
+
+<script src="js/board.js"></script>
+</body>
+</html>
