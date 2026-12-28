@@ -149,18 +149,6 @@ body {
 }
 .status[hidden] { display: none; }
 
-@media (max-width: 760px) {
-  .bar { padding: 0 16px; }
-  .brand { font-size: 24px; }
-  .room { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 0 16px 16px; gap: 16px; }
-  .tray { display: flex; align-items: center; gap: 8px; padding: 8px; overflow-x: auto; overflow-y: hidden; }
-  .tray h2, .tray h3 { display: none; }
-  .tray-grid, .tray-grid.wide { display: flex; gap: 8px; }
-  .supply { flex: none; width: 52px; }
-  .tray-grid.wide .supply { width: 112px; }
-  .hint { width: 240px; }
-}
-
 /* Pinterest board picker inside the add sheet */
 .picker { margin-top: 24px; }
 .picker[hidden] { display: none; }
@@ -187,3 +175,15 @@ body {
 .supply img { display: block; max-width: 100%; max-height: 40px; pointer-events: none; }
 .tray-grid.wide .supply { height: 44px; }
 .tray-grid.wide .supply img { max-height: 28px; }
+
+@media (max-width: 760px) {
+  .bar { padding: 0 16px; }
+  .brand { font-size: 24px; }
+  .room { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 0 16px 16px; gap: 16px; }
+  .tray { display: flex; align-items: center; gap: 8px; padding: 8px; overflow-x: auto; overflow-y: hidden; border-radius: 12px; }
+  .tray h2, .tray h3 { display: none; }
+  .tray-grid, .tray-grid.wide { display: flex; flex: none; gap: 8px; }
+  .supply { flex: none; width: 52px; }
+  .tray-grid.wide .supply { width: 112px; }
+  .hint { width: 240px; }
+}
