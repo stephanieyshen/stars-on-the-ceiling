@@ -144,10 +144,11 @@ window.Board = (() => {
     addEventListener('pointercancel', stop);
   }
 
-  function startDrag(it, e) {
+  // centred: keep the item's centre under the pointer (used when it is dragged out of the tray)
+  function startDrag(it, e, centred) {
     const r = board.getBoundingClientRect();
-    const dx = it.x - (e.clientX - r.left);
-    const dy = it.y - (e.clientY - r.top);
+    const dx = centred ? 0 : it.x - (e.clientX - r.left);
+    const dy = centred ? 0 : it.y - (e.clientY - r.top);
     track(e, (ev) => {
       it.x = clamp(ev.clientX - r.left + dx, 0, r.width);
       it.y = clamp(ev.clientY - r.top + dy, 0, r.height);
